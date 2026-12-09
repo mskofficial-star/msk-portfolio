@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mskofficial-star.github.io/msk-portfolio/sitemap.xml
+Sitemap: https://msk-portfolio.msk063481.workers.dev/sitemap.xml

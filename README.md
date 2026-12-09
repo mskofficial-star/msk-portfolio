@@ -63,26 +63,19 @@ filter pills and cards stay in sync automatically.
 
 ---
 
-## Deploy to GitHub Pages
+## Deploy (Cloudflare Workers build)
 
-This repo is preconfigured for GitHub Pages via
-`.github/workflows/deploy.yml` (build on every push to `main`).
+This repo is connected to **Cloudflare Workers** for automatic builds.
 
-1. Push this folder to a GitHub repository.
-2. Repo **Settings → Pages**.
-3. Under **Build and deployment → Source**, choose **GitHub Actions**
-   (not "Deploy from a branch").
-4. Push to `main` (or Actions → **Deploy to GitHub Pages** → **Run workflow**).
-5. The site goes live at `https://<user>.github.io/<repo>/`.
-   For this repo: `https://mskofficial-star.github.io/msk-portfolio/`
-
-The workflow sets `GITHUB_PAGES=true`, which makes Vite build with the
-`/msk-portfolio/` base path. If you rename the repo or add a custom domain,
-update `base` in `vite.config.ts` and the URLs below.
+- **Live URL:** https://msk-portfolio.msk063481.workers.dev
+- Every push to `main` triggers a build and deploy.
+- Build command: `npm run build`
+- Output directory: `dist`
+- Node version: `22`
 
 ### Before going live with a real domain
 
-Update these placeholders to your actual URL:
+If you add a custom domain, update these to the new URL:
 
 - `index.html` — `<link rel="canonical">`, `og:url`, `og:image`, `twitter:image`
 - `public/robots.txt` — `Sitemap:`
@@ -93,10 +86,10 @@ Update these placeholders to your actual URL:
 
 ### Hosting alternatives
 
-- **Cloudflare Pages:** build command `npm run build`, output `dist`, with
-  `GITHUB_PAGES` unset. Set `NODE_VERSION=22`.
 - **Vercel:** import the repo, framework **Vite**, build `npm run build`,
   output `dist`.
+- **Cloudflare Pages:** same settings as above (build `npm run build`,
+  output `dist`, `NODE_VERSION=22`).
 
 ---
 

@@ -156,7 +156,7 @@ export const portfolio: PortfolioData = {
   },
 
   seo: {
-    siteUrl: "https://mskofficial-star.github.io/msk-portfolio",
+    siteUrl: "https://msk-portfolio.msk063481.workers.dev",
     title: "Shaik Masud — CSE Student & CapCut Editor",
     description:
       "Portfolio of Shaik Masud — 2nd-year CSE diploma student, CapCut short-form editor, and builder of web and software projects.",
