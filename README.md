@@ -63,33 +63,40 @@ filter pills and cards stay in sync automatically.
 
 ---
 
-## Deploy to Cloudflare Pages (free)
+## Deploy to GitHub Pages
+
+This repo is preconfigured for GitHub Pages via
+`.github/workflows/deploy.yml` (build on every push to `main`).
 
 1. Push this folder to a GitHub repository.
-2. Cloudflare dashboard → **Workers & Pages → Create → Pages → Connect to Git**.
-3. Select the repo, then use:
-   - **Framework preset:** None (or Vite)
-   - **Build command:** `npm run build`
-   - **Build output directory:** `dist`
-   - **Node version:** set `NODE_VERSION=22` if asked
-4. Deploy. Cloudflare gives you a `*.pages.dev` URL.
-5. **Custom domain:** Pages → Custom domains → add your domain and follow the
-   CNAME instructions. TLS is automatic.
+2. Repo **Settings → Pages**.
+3. Under **Build and deployment → Source**, choose **GitHub Actions**
+   (not "Deploy from a branch").
+4. Push to `main` (or Actions → **Deploy to GitHub Pages** → **Run workflow**).
+5. The site goes live at `https://<user>.github.io/<repo>/`.
+   For this repo: `https://mskofficial-star.github.io/msk-portfolio/`
+
+The workflow sets `GITHUB_PAGES=true`, which makes Vite build with the
+`/msk-portfolio/` base path. If you rename the repo or add a custom domain,
+update `base` in `vite.config.ts` and the URLs below.
 
 ### Before going live with a real domain
 
 Update these placeholders to your actual URL:
 
-- `index.html` — `<link rel="canonical">`, `og:url`
+- `index.html` — `<link rel="canonical">`, `og:url`, `og:image`, `twitter:image`
 - `public/robots.txt` — `Sitemap:`
 - `public/sitemap.xml` — `<loc>`
 - `src/data/portfolio.ts` — `seo.siteUrl`
 - Replace `public/og-image.svg` with a **1200×630 PNG** for best social preview
   support, then point `og:image` / `twitter:image` at it.
 
-### Vercel alternative
+### Hosting alternatives
 
-Import the repo, choose **Vite**, build command `npm run build`, output `dist`.
+- **Cloudflare Pages:** build command `npm run build`, output `dist`, with
+  `GITHUB_PAGES` unset. Set `NODE_VERSION=22`.
+- **Vercel:** import the repo, framework **Vite**, build `npm run build`,
+  output `dist`.
 
 ---
 
